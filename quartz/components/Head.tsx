@@ -110,6 +110,14 @@ export default (() => {
         )}
 
         <link rel="icon" href={iconPath} />
+        {typeof cfg.contentIndex === "object" && cfg.contentIndex.enableRSS && (
+          <link
+            rel="alternate"
+            type="application/rss+xml"
+            title={cfg.pageTitle}
+            href={joinSegments(baseDir, "index.xml")}
+          />
+        )}
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
 
